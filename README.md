@@ -2,8 +2,6 @@
 
 API REST para gerenciamento de um sistema de blog, desenvolvida com **Python**, **FastAPI** e **SQLAlchemy 2.0**. A aplicação permite o gerenciamento de usuários, publicações e comentários, incluindo autenticação, controle de permissões e recursos de pesquisa e paginação.
 
-O projeto utiliza uma arquitetura modular, organizada em camadas e orientada à separação de responsabilidades, buscando manter o código organizado, coeso e de fácil manutenção.
-
 ---
 
 ## Funcionalidades
@@ -60,18 +58,21 @@ Cada módulo concentra os componentes responsáveis por sua funcionalidade, mant
 ## Estrutura do projeto
 
 ```text
-blogdevcode/
+talkdevcode/
 ├── app/
 │   ├── api/
+│   │   ├── __init__.py
 │   │   └── routes.py
 │   │
 │   ├── core/
+│   │   ├── __init__.py
 │   │   ├── config.py
 │   │   ├── database.py
 │   │   ├── datetime_utils.py
 │   │   └── uow.py
 │   │
 │   └── modules/
+│       ├── __init__.py
 │       ├── users/
 │       │   ├── deps.py
 │       │   ├── model.py
@@ -107,35 +108,19 @@ blogdevcode/
 
 ---
 
-## Tecnologias utilizadas
-
-| Tecnologia | Finalidade |
-|---|---|
-| Python | Linguagem de programação |
-| FastAPI | Desenvolvimento da API REST |
-| SQLAlchemy 2.0 | ORM e persistência de dados |
-| SQLite | Banco de dados relacional |
-| Pydantic | Validação e estruturação de dados |
-| Pydantic Settings | Gerenciamento de configurações |
-| PyJWT | Geração e validação de tokens JWT |
-| Bcrypt | Hash de senhas |
-| Uvicorn | Servidor ASGI |
-| aiosqlite | Driver assíncrono para SQLite |
-
----
-
 ## Como executar o projeto
 
 ### Pré-requisitos
 
-- Python 3.10 ou superior.
+- Python 3.12 ou superior.
+- pip
 - Git.
 
 ### 1. Clonar o repositório
 
 ```bash
-git clone <URL_DO_REPOSITORIO>
-cd blogdevcode
+git clone https://github.com/ithaloDev/TalkDevCode.git
+cd TalkDevCode
 ```
 
 ### 2. Criar e ativar o ambiente virtual
@@ -164,36 +149,10 @@ pip install -r requirements.txt
 
 Crie um arquivo `.env` na raiz do projeto, utilizando o `.env-example` como referência.
 
-Exemplo:
-
-```env
-JWT_SECRET_KEY=sua_chave_secreta
-JWT_ALGORITHM=HS256
-JWT_ACCESS_TOKEN_EXPIRE_MINUTES=30
-
-HOST=localhost
-PORT=8000
-
-SQLALCHEMY_DATABASE_URL=sqlite+aiosqlite:///database.db
-
-ENVIRONMENT=development
-SQL_ECHO=False
-
-CORS_ORIGINS=http://127.0.0.1:5500,http://localhost:5500
-```
-
-**Importante:** utilize uma chave secreta própria e segura para o JWT. Não compartilhe o arquivo `.env` nem envie suas credenciais ao repositório.
-
 ### 5. Executar a aplicação
 
 ```bash
 python run.py
-```
-
-A API estará disponível em:
-
-```text
-http://localhost:8000
 ```
 
 ---
@@ -234,6 +193,6 @@ As tabelas são criadas automaticamente durante a inicialização da aplicação
 
 ## Considerações finais
 
-O Talk Dev Code API foi desenvolvido como um projeto prático de aprendizado em desenvolvimento Backend, com foco na construção de APIs REST, organização arquitetural, persistência de dados, autenticação e implementação de regras de negócio.
+O Talk Dev Code API foi desenvolvido como um projeto prático de aprendizado em desenvolvimento Backend, com foco na construção de organização arquitetural, persistência de dados, autenticação e implementação de regras de negócio.
 
 O projeto busca aplicar conceitos e padrões de desenvolvimento para melhorar a separação de responsabilidades, a manutenção e a organização do código.
